@@ -70,13 +70,44 @@ Item {
         }
       }
 
-      // New chat button
+      // New chat / clear button (only when the active chat has messages)
       Rectangle {
         id: newChatBtn
+        visible: root.host.activeMessages.length > 0
         implicitWidth: Style.space(28)
         implicitHeight: Style.space(28)
         radius: Style.space(4)
         color: newChatMouse.containsMouse ? root.subtleFill : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.08)
+        border.width: 1
+        border.color: root.divider
+
+        PlainText {
+          anchors.centerIn: parent
+          text: "↺"
+          color: root.foreground
+          font.pixelSize: Style.font.body + 2
+          font.bold: true
+        }
+
+        MouseArea {
+          id: newChatMouse
+          anchors.fill: parent
+          hoverEnabled: true
+          cursorShape: Qt.PointingHandCursor
+          onClicked: {
+            root.host.newChat()
+            root.focusComposer()
+          }
+        }
+      }
+
+      // Connect a new subscription (matches Agents panel + button)
+      Rectangle {
+        id: addSubBtn
+        implicitWidth: Style.space(28)
+        implicitHeight: Style.space(28)
+        radius: Style.space(4)
+        color: addSubMouse.containsMouse ? root.subtleFill : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.08)
         border.width: 1
         border.color: root.divider
 
@@ -89,11 +120,11 @@ Item {
         }
 
         MouseArea {
-          id: newChatMouse
+          id: addSubMouse
           anchors.fill: parent
           hoverEnabled: true
           cursorShape: Qt.PointingHandCursor
-          onClicked: root.host.newChat()
+          onClicked: root.host.addSubscription()
         }
       }
 

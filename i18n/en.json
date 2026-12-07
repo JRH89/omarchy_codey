@@ -2,6 +2,7 @@
   "tooltip": "Codey — Omarchy assistant",
   "title": "Codey",
   "subtitle": "OMARCHY ASSISTANT · ~",
+  "addSubTooltip": "Connect an agent subscription",
   "newChatTooltip": "Start a new chat",
   "handoffTooltip": "Open in full terminal agent (~)",
   "stopTooltip": "Stop response",

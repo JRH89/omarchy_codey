@@ -150,6 +150,15 @@ BarWidget {
     busy = false
   }
 
+  function addSubscription() {
+    providersLoaded = false
+    Quickshell.execDetached([
+      "omarchy-launch-floating-terminal-with-presentation",
+      "omarchy-agent-account-add"
+    ])
+    close()
+  }
+
   function newChat() {
     stopStreaming()
     if (!selectedProviderId) return
