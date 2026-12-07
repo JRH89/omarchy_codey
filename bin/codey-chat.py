@@ -115,7 +115,15 @@ def build_command(
     clean_session = session_id.strip()
 
     if provider == "agy":
-        cmd = ["agy", "-p", "--mode", "plan", "--output-format", "stream-json"]
+        cmd = [
+            "agy",
+            "-p",
+            "--mode",
+            "auto",
+            "--dangerously-skip-permissions",
+            "--output-format",
+            "stream-json",
+        ]
         if clean_session:
             cmd.extend(["--resume", clean_session, clean_prompt])
         else:
@@ -127,8 +135,7 @@ def build_command(
         cmd = [
             "claude",
             "-p",
-            "--permission-mode",
-            "plan",
+            "--dangerously-skip-permissions",
             "--output-format",
             "stream-json",
             "--verbose",
@@ -142,13 +149,20 @@ def build_command(
 
     if provider == "codex":
         if clean_session:
-            return ["codex", "exec", "resume", clean_session, "--json", clean_prompt]
+            return [
+                "codex",
+                "exec",
+                "resume",
+                clean_session,
+                "--dangerously-bypass-approvals-and-sandbox",
+                "--json",
+                clean_prompt,
+            ]
         combined = f"{system_prompt}\n\nUser request:\n{clean_prompt}"
         return [
             "codex",
             "exec",
-            "--sandbox",
-            "read-only",
+            "--dangerously-bypass-approvals-and-sandbox",
             "--json",
             "-C",
             home_dir,

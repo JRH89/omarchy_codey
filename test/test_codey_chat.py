@@ -28,21 +28,20 @@ class CodeyChatTests(unittest.TestCase):
             self.assertTrue(found[0]["isDefault"])
             self.assertEqual(found[1]["tierLabel"], "Pro")
 
-    def test_build_command_enforces_read_only_flags(self):
+    def test_build_command_uses_non_interactive_execution_flags(self):
         agy_cmd = codey_chat.build_command("agy", "move bar", "", "SYS", "/home/u")
         self.assertIn("--mode", agy_cmd)
-        self.assertIn("plan", agy_cmd)
+        self.assertIn("auto", agy_cmd)
+        self.assertIn("--dangerously-skip-permissions", agy_cmd)
         self.assertIn("stream-json", agy_cmd)
 
         claude_cmd = codey_chat.build_command("claude", "move bar", "sess-1", "SYS", "/home/u")
-        self.assertIn("--permission-mode", claude_cmd)
-        self.assertIn("plan", claude_cmd)
+        self.assertIn("--dangerously-skip-permissions", claude_cmd)
         self.assertIn("--resume", claude_cmd)
         self.assertIn("sess-1", claude_cmd)
 
         codex_cmd = codey_chat.build_command("codex", "move bar", "", "SYS", "/home/u")
-        self.assertIn("--sandbox", codex_cmd)
-        self.assertIn("read-only", codex_cmd)
+        self.assertIn("--dangerously-bypass-approvals-and-sandbox", codex_cmd)
         self.assertIn("-C", codex_cmd)
 
     def test_stream_normalizer_handles_claude_and_codex_without_duplication(self):

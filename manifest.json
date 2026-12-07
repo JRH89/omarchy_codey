@@ -4,7 +4,7 @@
   "name": "Codey",
   "version": "1.0.0",
   "author": "JRH89",
-  "description": "Compact read-only Omarchy & Linux customization chat assistant using your connected agent subscriptions, with one-click terminal handoff",
+  "description": "Compact Omarchy & Linux customization chat assistant using your connected agent subscriptions, with one-click terminal handoff",
   "kinds": [
     "bar-widget"
   ],

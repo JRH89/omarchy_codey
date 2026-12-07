@@ -1,17 +1,17 @@
 {
   "tooltip": "Codey — Omarchy assistant",
   "title": "Codey",
-  "subtitle": "OMARCHY HELPER · READ-ONLY",
+  "subtitle": "OMARCHY ASSISTANT · ~",
   "newChatTooltip": "Start a new chat",
   "handoffTooltip": "Open in full terminal agent (~)",
   "stopTooltip": "Stop response",
   "sendTooltip": "Send message",
-  "placeholder": "Ask about Omarchy, Hyprland, or Linux...",
-  "emptyTitle": "Ask anything about ricing Omarchy or Linux.",
-  "emptyHint": "Read-only advisor rooted in ~. Click >_ to hand off to a full terminal agent.",
+  "placeholder": "Tell Codey what to change or ask...",
+  "emptyTitle": "Tell me how you want to customize Omarchy.",
+  "emptyHint": "Runs in ~ using your connected sub. Click >_ anytime to pop out into a terminal.",
   "noProvidersTitle": "No connected agent subscriptions found.",
   "noProvidersHint": "Connect one with `omarchy agent account add` (Antigravity, Claude, or Codex).",
-  "thinking": "Thinking...",
+  "thinking": "Working...",
   "roleUser": "You",
   "errorPrefix": "Error: %1"
 }
