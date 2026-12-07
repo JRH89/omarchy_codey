@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "jrh89.codey",
+  "name": "Codey",
+  "version": "1.0.0",
+  "author": "JRH89",
+  "description": "Compact read-only Omarchy & Linux customization chat assistant using your connected agent subscriptions, with one-click terminal handoff",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Codey",
+    "description": "Compact Omarchy & Linux customization assistant",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
