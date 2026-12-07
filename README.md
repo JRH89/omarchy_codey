@@ -12,5 +12,7 @@ A compact Omarchy & Arch Linux customization assistant for the Omarchy bar.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/JRH89/omarchy_codey.git --enable
+omarchy plugin add https://github.com/JRH89/omarchy_codey.git --after omarchy.agents
 ```
+
+`--after omarchy.agents` enables the plugin and places the magic wand icon right beside the built-in Agents widget (or in the right section if Agents isn't on your bar).
