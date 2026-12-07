@@ -278,7 +278,7 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: "󰚩"
+    text: "\u{F0674}"
     active: root.popupOpen
     tooltipText: i18nStrings.t("tooltip")
     onPressed: function(mouseButton) {

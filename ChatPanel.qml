@@ -43,7 +43,7 @@ Item {
       spacing: Style.space(8)
 
       PlainText {
-        text: "󰚩"
+        text: "\u{F0674}"
         color: root.accent
         font.pixelSize: Math.round(Style.font.subtitle + 5)
       }
