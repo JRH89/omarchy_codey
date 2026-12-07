@@ -284,6 +284,7 @@ BarWidget {
     bar: root.bar
     text: "\u{F0068}"
     active: root.popupOpen
+    activeColor: Commons.Color.accent
     tooltipText: i18nStrings.t("tooltip")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.LeftButton) root.toggle()

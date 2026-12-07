@@ -2,6 +2,8 @@
 
 A compact Omarchy & Arch Linux customization assistant for the Omarchy bar.
 
+![Codey popup preview](assets/preview.png)
+
 ## Features
 - **Bar popup chat**: Click the bar icon to open a compact `KeyboardPanel` chat window rooted in `~`.
 - **Uses your connected Omarchy subscriptions**: Automatically detects connected Antigravity (`agy`), Claude (`claude`), and Codex (`codex`) subscriptions — no separate API keys needed.
