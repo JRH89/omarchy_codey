@@ -85,7 +85,11 @@ BarWidget {
   function appendMessage(providerId, role, text) {
     var copy = ensureSession(providerId)
     var msgs = copy[providerId].messages.slice(-39)
-    msgs.push({ role: role, text: String(text || "") })
+    if (role === "error" && msgs.length > 0 && msgs[msgs.length - 1].role === "assistant" && String(msgs[msgs.length - 1].text || "") === "") {
+      msgs[msgs.length - 1] = { role: "error", text: String(text || "") }
+    } else {
+      msgs.push({ role: role, text: String(text || "") })
+    }
     copy[providerId] = {
       sessionId: String(copy[providerId].sessionId || ""),
       messages: msgs

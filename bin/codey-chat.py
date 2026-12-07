@@ -117,18 +117,15 @@ def build_command(
     if provider == "agy":
         cmd = [
             "agy",
-            "-p",
-            "--mode",
-            "auto",
             "--dangerously-skip-permissions",
             "--output-format",
             "stream-json",
         ]
         if clean_session:
-            cmd.extend(["--resume", clean_session, clean_prompt])
+            cmd.extend(["--resume", clean_session, f"--print={clean_prompt}"])
         else:
             combined = f"{system_prompt}\n\nUser request:\n{clean_prompt}"
-            cmd.append(combined)
+            cmd.append(f"--print={combined}")
         return cmd
 
     if provider == "claude":
@@ -234,6 +231,36 @@ class StreamNormalizer:
                 out.extend(self._maybe_session(event.get(key)))
 
         etype = str(event.get("type") or "")
+        agy_event = str(event.get("event") or "")
+
+        # Antigravity (agy) stream-json events
+        if agy_event == "step_update":
+            step = event.get("step_update")
+            if isinstance(step, dict):
+                out.extend(self._maybe_session(step.get("conversation_id")))
+                if step.get("step_type") == "agent_response" and isinstance(step.get("text_delta"), str):
+                    out.extend(self._emit_delta(step["text_delta"]))
+            return out
+
+        if agy_event == "result":
+            res = event.get("result")
+            if isinstance(res, dict):
+                out.extend(self._maybe_session(res.get("conversation_id")))
+                status = str(res.get("status") or "").upper()
+                if status and status != "SUCCESS":
+                    err = str(res.get("error") or res.get("response") or f"agy returned status {status}")
+                    out.append({"type": "error", "message": err.strip()[:MAX_ERROR_CHARS]})
+                elif isinstance(res.get("response"), str):
+                    out.extend(self._emit_full_or_suffix(res["response"]))
+            return out
+
+        if agy_event == "error":
+            err = event.get("error") or event.get("message")
+            if isinstance(err, dict):
+                err = err.get("message")
+            if isinstance(err, str) and err.strip():
+                out.append({"type": "error", "message": err.strip()[:MAX_ERROR_CHARS]})
+            return out
 
         # Claude / Anthropic stream_event wrapper
         if etype == "stream_event" and isinstance(event.get("event"), dict):

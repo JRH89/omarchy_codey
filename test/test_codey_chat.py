@@ -30,10 +30,9 @@ class CodeyChatTests(unittest.TestCase):
 
     def test_build_command_uses_non_interactive_execution_flags(self):
         agy_cmd = codey_chat.build_command("agy", "move bar", "", "SYS", "/home/u")
-        self.assertIn("--mode", agy_cmd)
-        self.assertIn("auto", agy_cmd)
         self.assertIn("--dangerously-skip-permissions", agy_cmd)
         self.assertIn("stream-json", agy_cmd)
+        self.assertTrue(any(arg.startswith("--print=") for arg in agy_cmd))
 
         claude_cmd = codey_chat.build_command("claude", "move bar", "sess-1", "SYS", "/home/u")
         self.assertIn("--dangerously-skip-permissions", claude_cmd)
@@ -64,6 +63,20 @@ class CodeyChatTests(unittest.TestCase):
             "item": {"type": "agent_message", "text": "Use omarchy bar position bottom"},
         }))
         self.assertEqual(ev_c2, [{"type": "delta", "text": "Use omarchy bar position bottom"}])
+
+        n_agy = codey_chat.StreamNormalizer("agy")
+        ev_a1 = n_agy.feed_line(json.dumps({"event": "init", "conversation_id": "conv-42"}))
+        self.assertEqual(ev_a1, [{"type": "session", "id": "conv-42"}])
+        ev_a2 = n_agy.feed_line(json.dumps({
+            "event": "step_update",
+            "step_update": {"conversation_id": "conv-42", "step_type": "agent_response", "text_delta": "hello!"},
+        }))
+        self.assertEqual(ev_a2, [{"type": "delta", "text": "hello!"}])
+        ev_a3 = n_agy.feed_line(json.dumps({
+            "event": "result",
+            "result": {"conversation_id": "conv-42", "status": "SUCCESS", "response": "hello!\n"},
+        }))
+        self.assertEqual(ev_a3, [{"type": "delta", "text": "\n"}])
 
 
 if __name__ == "__main__":
